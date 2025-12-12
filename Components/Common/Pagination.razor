@@ -1,0 +1,14 @@
+﻿<div class="pagination-container">
+    <ul class="pagination">
+        <li class="page-item">
+            <button class="page-link" @onclick="@(() => HandlePageChange.InvokeAsync("dec"))" 
+                disabled="@(PageNumber == 1)">&laquo;</button>
+        </li>
+        <li class="page-item active"><button class="page-link">@PageNumber</button></li>
+        <li class="page-item">
+            <button class="page-link" @onclick="@(() => HandlePageChange.InvokeAsync("inc"))" 
+                disabled="@(TotalPages == PageNumber )">&raquo;</button>
+        </li>
+    </ul>
+</div>
+

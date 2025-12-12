@@ -1,0 +1,6 @@
+﻿@page "/student-form/{id:int?}"
+<StudentFormControl ID="@id"/>
+
+@code{
+    [Parameter] public int? id { get; set; }
+}

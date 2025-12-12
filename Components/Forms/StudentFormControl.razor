@@ -1,0 +1,52 @@
+﻿@using StudentManagement.Services.Student
+@rendermode InteractiveServer 
+@inject IStudent studentService
+@inject NavigationManager nav
+@inject ToastrService toastr
+@inject IJSRuntime JsRuntime
+@if (Loader)
+{
+      <div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+    <Loader/>
+    </div>
+}
+else
+{
+    <div class="container mt-5" style="max-width: 600px;">
+        <h3 class="text-center mb-4">Student Form</h3>
+
+        <EditForm Model="@studentForm" OnValidSubmit="handleFormSubmit">
+
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <InputText class="form-control" placeholder="Enter full name" @bind-Value="studentForm.fullName" />
+                <ValidationMessage For="@(() => studentForm.fullName)" />
+            </div>
+
+            <!-- Roll No -->
+            <div class="mb-3">
+                <label class="form-label">Roll No</label>
+                <InputNumber class="form-control" placeholder="Enter roll number" @bind-Value="studentForm.rollNo" />
+                <ValidationMessage For="@(() => studentForm.rollNo)" />
+            </div>
+
+            <!-- Class -->
+            <div class="mb-3">
+                <label class="form-label">Class</label>
+                <InputText class="form-control" placeholder="Enter class" @bind-Value="studentForm.className" />
+                <ValidationMessage For="@(() => studentForm.className)" />
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+                @(ID != null ? "Update" : "Submit")
+            </button>
+
+        </EditForm>
+    </div>
+}
+
